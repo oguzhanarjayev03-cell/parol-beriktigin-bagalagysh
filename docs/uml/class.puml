@@ -1,0 +1,49 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+package "kz.security.password" {
+
+  class Main {
+    + {static} main(args: String[]): void
+  }
+
+  class PasswordChecker {
+    - entropyCalculator: EntropyCalculator
+    - commonPasswords: Set<String>
+    + PasswordChecker()
+    + checkStrength(password: String): CheckResult
+    - hasValidStructure(password: String): boolean
+    - isCommonPassword(password: String): boolean
+    - determineLevel(entropy: double, isCommon: boolean): StrengthLevel
+    - generateFeedback(password: String, level: StrengthLevel): List<String>
+  }
+
+  class EntropyCalculator {
+    + calculateEntropy(password: String): double
+    - getPoolSize(password: String): int
+  }
+
+  class CheckResult {
+    - level: StrengthLevel
+    - entropy: double
+    - suggestions: List<String>
+    + CheckResult(level: StrengthLevel, entropy: double, suggestions: List<String>)
+    + getLevel(): StrengthLevel
+    + getEntropy(): double
+    + getSuggestions(): List<String>
+  }
+
+  enum StrengthLevel {
+    VERY_WEAK
+    WEAK
+    MEDIUM
+    STRONG
+    VERY_STRONG
+  }
+
+  Main ..> PasswordChecker : пайдаланады
+  PasswordChecker *-- EntropyCalculator : құрамында
+  PasswordChecker ..> CheckResult : қайтарады
+  CheckResult --> StrengthLevel : деңгейі
+}
+@enduml

@@ -1,0 +1,25 @@
+@startuml
+actor "Пайдаланушы" as User
+participant "Main / UI" as UI
+participant "PasswordChecker" as Checker
+participant "EntropyCalculator" as Calc
+
+User -> UI : Құпиясөзді енгізеді
+activate UI
+
+UI -> Checker : checkStrength(password)
+activate Checker
+
+Checker -> Calc : calculateEntropy(password)
+activate Calc
+Calc -> Calc : getPoolSize(password)
+Calc --> Checker : entropy (double)
+deactivate Calc
+
+Checker -> Checker : Деңгейді анықтау (StrengthLevel)
+Checker --> UI : Нәтиже және кеңестер
+deactivate Checker
+
+UI --> User : Құпиясөз беріктігін көрсетеді
+deactivate UI
+@enduml

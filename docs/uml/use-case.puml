@@ -1,0 +1,23 @@
+@startuml
+left to right direction
+
+actor "Пайдаланушы" as User
+actor "Қауіпсіздік әкімшісі" as Admin
+
+rectangle "Пароль беріктігін бағалағыш" {
+  usecase "Пароль енгізу (CLI)" as UC1
+  usecase "Энтропияны (Log2) есептеу" as UC2
+  usecase "Құрылымын (Regex) тексеру" as UC3
+  usecase "Жиі парольдер базасынан іздеу" as UC4
+  usecase "Беріктік деңгейі мен ұсыныс алу" as UC5
+  usecase "Әлсіз парольдер тізімін жаңарту" as UC6
+}
+
+User --> UC1
+UC1 ..> UC2 : <<include>>
+UC1 ..> UC3 : <<include>>
+UC1 ..> UC4 : <<include>>
+UC1 ..> UC5 : <<include>>
+
+Admin --> UC6
+@enduml
