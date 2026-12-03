@@ -23,8 +23,9 @@ public class Main {
         CommonPasswordChecker commonChecker = new CommonPasswordChecker("data/common-passwords.csv");
         analyzer = new PasswordAnalyzer(entropyCalculator, commonChecker);
 
-        int port = 9095;
-        HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", port), 0);
+        String envPort = System.getenv("PORT");
+        int port = (envPort != null && !envPort.isEmpty()) ? Integer.parseInt(envPort) : 9095;
+        HttpServer server = HttpServer.create(new InetSocketAddress("0.0.0.0", port), 0);
         server.createContext("/", Main::handleWebRequest);
         server.setExecutor(null);
         server.start();
