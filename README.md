@@ -1,4 +1,5 @@
 # 🔐 Пароль беріктігін бағалағыш (Password Strength & Entropy Analyzer)
+🌐 **Тікелей жұмыс істейтін веб-сайт (Live Demo):** [https://parol-beriktigin-bagalagysh.onrender.com](https://parol-beriktigin-bagalagysh.onrender.com)
 
 Java тілінде әзірленген криптографиялық талдау және ақпараттық қауіпсіздік құралы. Жоба парольдің \(\log_2\) Шеннон энтропиясын есептейді, тұрақты өрнектер (`regex`) арқылы құрылымын тексереді, жиі қолданылатын әлсіз парольдер базасымен (`data/common-passwords.csv`) салыстырады және **SHA-256** криптографиялық хэшін қалыптастырады.
 
